@@ -1446,131 +1446,642 @@
         }
       }
       /* ===== v9: โลโก้ / เอฟเฟค / มือถือ ===== */
-      html { scroll-behavior: smooth }
-      body { overflow-x: clip }
-      * { -webkit-tap-highlight-color: transparent }
-      .btn, .tab, .gcard, button { touch-action: manipulation }
-      .btn, .tab, .gcard, .hs, .sth { position: relative; overflow: hidden }
-      .rip { position: absolute; border-radius: 50%; background: rgba(255, 200, 61, 0.5); transform: scale(0); animation: ripple 0.65s ease-out forwards; pointer-events: none }
-      @keyframes ripple { to { transform: scale(1); opacity: 0 } }
-      @keyframes scan { from { transform: translateX(-100%) } to { transform: translateX(340%) } }
-      @keyframes fadeUp { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
-      @keyframes twink { 0%, 100% { opacity: 0; transform: scale(0.2) rotate(0) } 50% { opacity: 1; transform: scale(1) rotate(90deg) } }
-      @keyframes cf { to { transform: translate(var(--dx), calc(var(--dy) + 90px)) rotate(540deg); opacity: 0 } }
-      @keyframes pop { from { opacity: 0; transform: scale(0.9) } to { opacity: 1; transform: none } }
-      header { position: relative }
-      header::after { content: ''; position: absolute; left: 0; bottom: -3px; height: 3px; width: 30%; background: linear-gradient(90deg, transparent, #fff, var(--gold), transparent); animation: scan 3s linear infinite; pointer-events: none }
-      .logo { gap: 10px; flex-wrap: nowrap }
-      .logo .lg { height: 58px; width: auto; max-width: 150px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255, 160, 40, 0.5)) }
-      .logo .lx { font-family: 'Kanit'; font-size: 22px; color: var(--gold) }
-      .logo .lt { display: flex; flex-direction: column; min-width: 0 }
-      .logo .lt b { font-size: 28px; letter-spacing: 3px }
-      .logo .lt span { font-size: 12px; letter-spacing: 1px }
-      .join { color: #1a0b00; border: 0; font-family: 'Kanit'; font-weight: 800; text-decoration: none; display: inline-block; padding: 8px 18px; background: linear-gradient(90deg, #ff3d00, #ff9100 60%, #ffd000); box-shadow: 0 0 18px rgba(255, 120, 20, 0.5); animation: pulseGlow 2.5s ease-in-out infinite; --cs: rgba(255, 120, 20, 0.6) }
-      .join:hover { background: #fff }
-      .tab { transition: color 0.2s, background 0.2s, transform 0.15s }
-      .tab:hover { color: var(--bone); transform: translateY(-2px) }
-      .tab.on { box-shadow: 0 -6px 20px rgba(225, 29, 46, 0.25) }
-      .sec { animation: fadeUp 0.35s ease-out; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) }
-      .rv { opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.5s }
-      .rv.in { opacity: 1; transform: none }
-      .tbl.pretty tbody tr { transition: background 0.2s, box-shadow 0.2s }
-      #tBody tr { cursor: pointer }
-      #tBody tr:hover td:first-child { box-shadow: inset 4px 0 0 var(--ember) }
-      #tBody .c-name { font-family: 'Kanit'; font-weight: 600; font-size: 17px }
-      .tbl th { background: linear-gradient(180deg, #30364a, #232838); border-bottom: 2px solid var(--blood) }
-      .bar { height: 6px; margin-top: 6px; max-width: 220px; background: rgba(255, 255, 255, 0.09); overflow: hidden; clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%) }
-      .bar.big { height: 10px; max-width: none; margin-top: 14px }
-      .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--blood), var(--ember), var(--gold)); background-size: 200% 100%; animation: foil 3s linear infinite; box-shadow: 0 0 8px var(--ember) }
-      .hof-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0 }
-      .hof-logos { display: flex; align-items: center; justify-content: center; gap: 12px }
-      .hof-logos img { height: 64px; max-width: 42vw; object-fit: contain; filter: drop-shadow(0 0 14px rgba(255, 170, 40, 0.6)); animation: floaty 4s ease-in-out infinite }
-      .hof-logos img + i + img { animation-delay: 0.6s }
-      .hof-logos i { font-style: normal; font-family: 'Kanit'; font-size: 26px; color: var(--gold) }
-      .spk { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); background: #fff; opacity: 0; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 4px #ffd34d); animation: twink var(--d) ease-in-out var(--dl) infinite }
-      .wcw { cursor: pointer; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s ease-out }
-      .wc::after { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 0.2s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 45%) }
-      .wcw:hover .wc::after { opacity: 1 }
-      .sth { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 0 12px 0 0; cursor: pointer; background: var(--base); border: 1px solid var(--line); color: var(--gold); font-weight: 600; font-size: 14px }
-      .sth:hover { border-color: var(--gold) }
-      .sth img { width: 64px; height: 48px; object-fit: cover; display: block }
-      .fab { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; gap: 8px; align-items: flex-end }
-      .fab .btn { padding: 8px 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) }
-      .fab .fbb { background: linear-gradient(90deg, #ff3d00, #ff9100); color: #1a0b00; text-decoration: none; font-family: 'Kanit'; font-weight: 800 }
-      #toTop { background: var(--blood); border-color: var(--ember); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s }
-      #toTop.show { opacity: 1; pointer-events: auto; transform: none }
-      footer { padding-bottom: 80px }
-      #pm { position: fixed; inset: 0; z-index: 60; background: rgba(8, 9, 12, 0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 14px }
-      .pmc { position: relative; width: min(440px, 100%); max-height: 88vh; overflow: auto; text-align: center; padding: 26px 18px 20px; background: linear-gradient(180deg, #232838, #12141b); border: 2px solid var(--c, var(--gold)); box-shadow: 0 0 40px var(--cs, rgba(255, 160, 40, 0.3)); animation: pop 0.3s }
-      .pmx { position: absolute; right: 8px; top: 8px }
-      .pm-rk { font-family: 'Kanit'; font-style: italic; font-weight: 800; font-size: 44px; line-height: 1; color: var(--c, var(--gold)) }
-      .pmc h3 { font-family: 'Kanit'; font-size: 24px; overflow-wrap: anywhere }
-      .pm-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px }
-      .pm-g div { background: var(--base); border: 1px solid var(--line); padding: 8px 4px; font-size: 12px; color: var(--mute) }
-      .pm-g b { display: block; font-family: 'Kanit'; font-size: 26px; color: var(--gold) }
-      .pm-ch { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 6px }
-      .pmchip { padding: 2px 12px !important; font-size: 14px; background: var(--panel2) !important; color: var(--bone) !important }
-      .cf { position: fixed; width: 7px; height: 7px; z-index: 90; pointer-events: none; animation: cf 0.9s ease-out forwards }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        overflow-x: clip;
+      }
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn,
+      .tab,
+      .gcard,
+      button {
+        touch-action: manipulation;
+      }
+      .btn,
+      .tab,
+      .gcard,
+      .hs,
+      .sth {
+        position: relative;
+        overflow: hidden;
+      }
+      .rip {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 200, 61, 0.5);
+        transform: scale(0);
+        animation: ripple 0.65s ease-out forwards;
+        pointer-events: none;
+      }
+      @keyframes ripple {
+        to {
+          transform: scale(1);
+          opacity: 0;
+        }
+      }
+      @keyframes scan {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(340%);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes twink {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.2) rotate(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1) rotate(90deg);
+        }
+      }
+      @keyframes cf {
+        to {
+          transform: translate(var(--dx), calc(var(--dy) + 90px)) rotate(540deg);
+          opacity: 0;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      header {
+        position: relative;
+      }
+      header::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        height: 3px;
+        width: 30%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #fff,
+          var(--gold),
+          transparent
+        );
+        animation: scan 3s linear infinite;
+        pointer-events: none;
+      }
+      .logo {
+        gap: 10px;
+        flex-wrap: nowrap;
+      }
+      .logo .lg {
+        height: 58px;
+        width: auto;
+        max-width: 150px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 10px rgba(255, 160, 40, 0.5));
+      }
+      .logo .lx {
+        font-family: 'Kanit';
+        font-size: 22px;
+        color: var(--gold);
+      }
+      .logo .lt {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .logo .lt b {
+        font-size: 28px;
+        letter-spacing: 3px;
+      }
+      .logo .lt span {
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      .join {
+        color: #1a0b00;
+        border: 0;
+        font-family: 'Kanit';
+        font-weight: 800;
+        text-decoration: none;
+        display: inline-block;
+        padding: 8px 18px;
+        background: linear-gradient(90deg, #ff3d00, #ff9100 60%, #ffd000);
+        box-shadow: 0 0 18px rgba(255, 120, 20, 0.5);
+        animation: pulseGlow 2.5s ease-in-out infinite;
+        --cs: rgba(255, 120, 20, 0.6);
+      }
+      .join:hover {
+        background: #fff;
+      }
+      .tab {
+        transition:
+          color 0.2s,
+          background 0.2s,
+          transform 0.15s;
+      }
+      .tab:hover {
+        color: var(--bone);
+        transform: translateY(-2px);
+      }
+      .tab.on {
+        box-shadow: 0 -6px 20px rgba(225, 29, 46, 0.25);
+      }
+      .sec {
+        animation: fadeUp 0.35s ease-out;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.5s,
+          transform 0.5s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .tbl.pretty tbody tr {
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      #tBody tr {
+        cursor: pointer;
+      }
+      #tBody tr:hover td:first-child {
+        box-shadow: inset 4px 0 0 var(--ember);
+      }
+      #tBody .c-name {
+        font-family: 'Kanit';
+        font-weight: 600;
+        font-size: 17px;
+      }
+      .tbl th {
+        background: linear-gradient(180deg, #30364a, #232838);
+        border-bottom: 2px solid var(--blood);
+      }
+      .bar {
+        height: 6px;
+        margin-top: 6px;
+        max-width: 220px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+        clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+      }
+      .bar.big {
+        height: 10px;
+        max-width: none;
+        margin-top: 14px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--blood),
+          var(--ember),
+          var(--gold)
+        );
+        background-size: 200% 100%;
+        animation: foil 3s linear infinite;
+        box-shadow: 0 0 8px var(--ember);
+      }
+      .hof-mid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .hof-logos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .hof-logos img {
+        height: 64px;
+        max-width: 42vw;
+        object-fit: contain;
+        filter: drop-shadow(0 0 14px rgba(255, 170, 40, 0.6));
+        animation: floaty 4s ease-in-out infinite;
+      }
+      .hof-logos img + i + img {
+        animation-delay: 0.6s;
+      }
+      .hof-logos i {
+        font-style: normal;
+        font-family: 'Kanit';
+        font-size: 26px;
+        color: var(--gold);
+      }
+      .spk {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--s);
+        height: var(--s);
+        background: #fff;
+        opacity: 0;
+        clip-path: polygon(
+          50% 0,
+          60% 40%,
+          100% 50%,
+          60% 60%,
+          50% 100%,
+          40% 60%,
+          0 50%,
+          40% 40%
+        );
+        filter: drop-shadow(0 0 4px #ffd34d);
+        animation: twink var(--d) ease-in-out var(--dl) infinite;
+      }
+      .wcw {
+        cursor: pointer;
+        transform: perspective(700px) rotateX(var(--rx, 0deg))
+          rotateY(var(--ry, 0deg));
+        transition: transform 0.2s ease-out;
+      }
+      .wc::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+        background: radial-gradient(
+          circle at var(--mx, 50%) var(--my, 50%),
+          rgba(255, 255, 255, 0.2),
+          transparent 45%
+        );
+      }
+      .wcw:hover .wc::after {
+        opacity: 1;
+      }
+      .sth {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        padding: 0 12px 0 0;
+        cursor: pointer;
+        background: var(--base);
+        border: 1px solid var(--line);
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .sth:hover {
+        border-color: var(--gold);
+      }
+      .sth img {
+        width: 64px;
+        height: 48px;
+        object-fit: cover;
+        display: block;
+      }
+      .fab {
+        position: fixed;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-end;
+      }
+      .fab .btn {
+        padding: 8px 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      }
+      .fab .fbb {
+        background: linear-gradient(90deg, #ff3d00, #ff9100);
+        color: #1a0b00;
+        text-decoration: none;
+        font-family: 'Kanit';
+        font-weight: 800;
+      }
+      #toTop {
+        background: var(--blood);
+        border-color: var(--ember);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      #toTop.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+      footer {
+        padding-bottom: 80px;
+      }
+      #pm {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(8, 9, 12, 0.85);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+      .pmc {
+        position: relative;
+        width: min(440px, 100%);
+        max-height: 88vh;
+        overflow: auto;
+        text-align: center;
+        padding: 26px 18px 20px;
+        background: linear-gradient(180deg, #232838, #12141b);
+        border: 2px solid var(--c, var(--gold));
+        box-shadow: 0 0 40px var(--cs, rgba(255, 160, 40, 0.3));
+        animation: pop 0.3s;
+      }
+      .pmx {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+      }
+      .pm-rk {
+        font-family: 'Kanit';
+        font-style: italic;
+        font-weight: 800;
+        font-size: 44px;
+        line-height: 1;
+        color: var(--c, var(--gold));
+      }
+      .pmc h3 {
+        font-family: 'Kanit';
+        font-size: 24px;
+        overflow-wrap: anywhere;
+      }
+      .pm-g {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .pm-g div {
+        background: var(--base);
+        border: 1px solid var(--line);
+        padding: 8px 4px;
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .pm-g b {
+        display: block;
+        font-family: 'Kanit';
+        font-size: 26px;
+        color: var(--gold);
+      }
+      .pm-ch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .pmchip {
+        padding: 2px 12px !important;
+        font-size: 14px;
+        background: var(--panel2) !important;
+        color: var(--bone) !important;
+      }
+      .cf {
+        position: fixed;
+        width: 7px;
+        height: 7px;
+        z-index: 90;
+        pointer-events: none;
+        animation: cf 0.9s ease-out forwards;
+      }
       @media (max-width: 700px) {
-        .logo .lg { height: 38px; max-width: 80px }
-        .logo .lt b { font-size: 19px; letter-spacing: 1px }
-        .logo .lt span { font-size: 10.5px }
-        .join { padding: 6px 12px; font-size: 14px }
-        header .join { order: 2 }
-        .hof-logos img { height: 42px }
-        .fab .fbb span { display: none }
-        .sth img { width: 52px; height: 40px }
+        .logo .lg {
+          height: 38px;
+          max-width: 80px;
+        }
+        .logo .lt b {
+          font-size: 19px;
+          letter-spacing: 1px;
+        }
+        .logo .lt span {
+          font-size: 10.5px;
+        }
+        .join {
+          padding: 6px 12px;
+          font-size: 14px;
+        }
+        header .join {
+          order: 2;
+        }
+        .hof-logos img {
+          height: 42px;
+        }
+        .fab .fbb span {
+          display: none;
+        }
+        .sth img {
+          width: 52px;
+          height: 40px;
+        }
       }
       @media (max-width: 560px) {
-        .hof { padding: 14px 8px 12px }
-        .hof-head .ln { display: none }
-        .hof-s { font-size: 10.5px; letter-spacing: 0.5px; margin-bottom: 12px }
-        .podium { gap: 8px }
-        .wcw.k1 .rays { width: 480px; height: 480px; margin: -240px 0 0 -240px }
-        .wcw.k1 .wc { padding: 14px 12px }
-        .wcw.k1 .wc-in { gap: 8px }
-        .wcw.k1 .medal { width: 70px; height: 70px }
-        .wcw.k1 .wc-title { font-size: 26px; letter-spacing: 2px }
-        .wcw.k1 .wc-sub { font-size: 13px }
-        .wcw.k1 .wc-name { font-size: 20px; margin-top: 4px }
-        .wcw.k1 .wc-num { font-size: 110px; bottom: -16px }
-        .wcw.k2, .wcw.k3 { flex: 1 1 calc(50% - 4px) }
-        .wcw.k2 .wc, .wcw.k3 .wc, .hof-rest .wc { padding: 12px 6px }
-        .wc-in { gap: 6px }
-        .wc-num { font-size: 76px; bottom: -10px; right: 6px }
-        .medal { width: 46px; height: 46px }
-        .medal::before { inset: -5px }
-        .medal::after { display: none }
-        .wc-rank { font-size: 10px; letter-spacing: 2px }
-        .wc-title { font-size: 14px; letter-spacing: 0 }
-        .wc-sub { font-size: 10.5px }
-        .wc-name { font-size: 14px; margin-top: 2px }
-        .wc-stats { gap: 3px; margin-top: 6px }
-        .pill { font-size: 10.5px; padding: 1px 8px }
-        .pill b { font-size: 14px }
-        .hof-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px }
-        .hof-rest .wc-in { flex-direction: column; text-align: center; gap: 6px }
-        .hof-rest .wc-stats { justify-content: center }
-        .hof-rest .medal { width: 42px; height: 42px }
-        .hof-rest .wc-title { font-size: 13px }
-        .wcw { filter: drop-shadow(0 3px 8px var(--cs)) }
+        .hof {
+          padding: 14px 8px 12px;
+        }
+        .hof-head .ln {
+          display: none;
+        }
+        .hof-s {
+          font-size: 10.5px;
+          letter-spacing: 0.5px;
+          margin-bottom: 12px;
+        }
+        .podium {
+          gap: 8px;
+        }
+        .wcw.k1 .rays {
+          width: 480px;
+          height: 480px;
+          margin: -240px 0 0 -240px;
+        }
+        .wcw.k1 .wc {
+          padding: 14px 12px;
+        }
+        .wcw.k1 .wc-in {
+          gap: 8px;
+        }
+        .wcw.k1 .medal {
+          width: 70px;
+          height: 70px;
+        }
+        .wcw.k1 .wc-title {
+          font-size: 26px;
+          letter-spacing: 2px;
+        }
+        .wcw.k1 .wc-sub {
+          font-size: 13px;
+        }
+        .wcw.k1 .wc-name {
+          font-size: 20px;
+          margin-top: 4px;
+        }
+        .wcw.k1 .wc-num {
+          font-size: 110px;
+          bottom: -16px;
+        }
+        .wcw.k2,
+        .wcw.k3 {
+          flex: 1 1 calc(50% - 4px);
+        }
+        .wcw.k2 .wc,
+        .wcw.k3 .wc,
+        .hof-rest .wc {
+          padding: 12px 6px;
+        }
+        .wc-in {
+          gap: 6px;
+        }
+        .wc-num {
+          font-size: 76px;
+          bottom: -10px;
+          right: 6px;
+        }
+        .medal {
+          width: 46px;
+          height: 46px;
+        }
+        .medal::before {
+          inset: -5px;
+        }
+        .medal::after {
+          display: none;
+        }
+        .wc-rank {
+          font-size: 10px;
+          letter-spacing: 2px;
+        }
+        .wc-title {
+          font-size: 14px;
+          letter-spacing: 0;
+        }
+        .wc-sub {
+          font-size: 10.5px;
+        }
+        .wc-name {
+          font-size: 14px;
+          margin-top: 2px;
+        }
+        .wc-stats {
+          gap: 3px;
+          margin-top: 6px;
+        }
+        .pill {
+          font-size: 10.5px;
+          padding: 1px 8px;
+        }
+        .pill b {
+          font-size: 14px;
+        }
+        .hof-rest {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+          margin-top: 8px;
+        }
+        .hof-rest .wc-in {
+          flex-direction: column;
+          text-align: center;
+          gap: 6px;
+        }
+        .hof-rest .wc-stats {
+          justify-content: center;
+        }
+        .hof-rest .medal {
+          width: 42px;
+          height: 42px;
+        }
+        .hof-rest .wc-title {
+          font-size: 13px;
+        }
+        .wcw {
+          filter: drop-shadow(0 3px 8px var(--cs));
+        }
       }
       @media (prefers-reduced-motion: reduce) {
-        .rv { opacity: 1; transform: none; transition: none }
-        header::after, .spk, .hof-logos img, .bar i, .join, .sec { animation: none !important }
-        html { scroll-behavior: auto }
+        .rv {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        header::after,
+        .spk,
+        .hof-logos img,
+        .bar i,
+        .join,
+        .sec {
+          animation: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
       }
     </style>
   </head>
   <body>
     <header>
       <div class="logo">
-        <img class="lg" src="https://img2.pic.in.th/TWOK-WarZTH-bg.webp" alt="TWOK" onerror="this.style.display='none'" />
+        <img
+          class="lg"
+          src="https://img2.pic.in.th/TWOK-WarZTH-bg.webp"
+          alt="TWOK"
+          onerror="this.style.display = 'none'"
+        />
         <span class="lx">×</span>
-        <img class="lg" src="https://img1.pic.in.th/images/WarZTH-Limited-Edition.webp" alt="WarZTH Limited Edition" onerror="this.style.display='none'" />
-        <div class="lt"><b>THE HALL OF FAME</b><span>TWOK X WarZTH Limited Edition</span><small class="hint" id="upd"></small></div>
+        <img
+          class="lg"
+          src="https://img1.pic.in.th/images/WarZTH-Limited-Edition.webp"
+          alt="WarZTH Limited Edition"
+          onerror="this.style.display = 'none'"
+        />
+        <div class="lt">
+          <b>THE HALL OF FAME</b><span>TWOK X WarZTH Limited Edition</span
+          ><small class="hint" id="upd"></small>
+        </div>
       </div>
-      <a class="btn join" href="https://www.facebook.com/groups/twok2026" target="_blank" rel="noopener">👥 เข้ากลุ่ม TWOK</a>
+      <a
+        class="btn join"
+        href="https://www.facebook.com/groups/twok2026"
+        target="_blank"
+        rel="noopener"
+        >👥 เข้ากลุ่ม TWOK</a
+      >
       <div class="hstats" id="hstats" hidden>
         <div class="hs"><b id="hsMem">0</b><span>สมาชิก</span></div>
         <div class="hs"><b id="hsSes">0</b><span>รอบ/รูปที่บันทึก</span></div>
@@ -1690,12 +2201,33 @@
     </div>
 
     <footer>
-      <a class="btn join" href="https://www.facebook.com/groups/twok2026" target="_blank" rel="noopener">👥 เข้ากลุ่ม TWOK บน Facebook</a>
-      <div style="margin-top:10px">TWOK × WarZTH Limited Edition · The Hall of Fame<br />ข้อมูลอัปเดตอัตโนมัติ · หน้านี้ดูได้อย่างเดียว · view v9</div>
+      <a
+        class="btn join"
+        href="https://www.facebook.com/groups/twok2026"
+        target="_blank"
+        rel="noopener"
+        >👥 เข้ากลุ่ม TWOK บน Facebook</a
+      >
+      <div style="margin-top: 10px">
+        TWOK × WarZTH Limited Edition · The Hall of Fame<br />ข้อมูลอัปเดตอัตโนมัติ
+        · หน้านี้ดูได้อย่างเดียว · view v9
+      </div>
     </footer>
-    <div id="pm" hidden role="dialog" aria-modal="true"><div class="pmc"><button class="btn pmx" id="pmClose">ปิด ✕</button><div id="pmBody"></div></div></div>
+    <div id="pm" hidden role="dialog" aria-modal="true">
+      <div class="pmc">
+        <button class="btn pmx" id="pmClose">ปิด ✕</button>
+        <div id="pmBody"></div>
+      </div>
+    </div>
     <div class="fab">
-      <a class="btn fbb" href="https://www.facebook.com/groups/twok2026" target="_blank" rel="noopener" aria-label="เข้ากลุ่ม TWOK">👥 <span>เข้ากลุ่ม</span></a>
+      <a
+        class="btn fbb"
+        href="https://www.facebook.com/groups/twok2026"
+        target="_blank"
+        rel="noopener"
+        aria-label="เข้ากลุ่ม TWOK"
+        >👥 <span>เข้ากลุ่ม</span></a
+      >
       <button class="btn" id="toTop" aria-label="กลับขึ้นด้านบน">▲</button>
     </div>
 
@@ -1975,7 +2507,10 @@
       function render() {
         countTo('#hsMem', D.names.length)
         countTo('#hsSes', D.ses.length)
-        countTo('#hsPts', D.rows.reduce((t, r) => t + (+r.p || 0), 0))
+        countTo(
+          '#hsPts',
+          D.rows.reduce((t, r) => t + (+r.p || 0), 0)
+        )
         $('#rule').textContent = D.rule ? 'กติกาแต้ม: ' + D.rule : ''
         renderTable()
         renderSessions()
@@ -2152,7 +2687,9 @@
       }
 
       const countTo = (sel, v) => {
-        const el = $(sel), f = +el.textContent || 0, t0 = performance.now()
+        const el = $(sel),
+          f = +el.textContent || 0,
+          t0 = performance.now()
         const st = n => {
           const k = Math.min(1, (n - t0) / 900)
           el.textContent = Math.round(f + (v - f) * (1 - Math.pow(1 - k, 3)))
@@ -2164,7 +2701,9 @@
       document.addEventListener('pointerdown', e => {
         const t = e.target.closest('.btn,.tab,.gcard,.hs,.sth')
         if (!t) return
-        const b = t.getBoundingClientRect(), z = Math.max(b.width, b.height) * 2, r = document.createElement('span')
+        const b = t.getBoundingClientRect(),
+          z = Math.max(b.width, b.height) * 2,
+          r = document.createElement('span')
         r.className = 'rip'
         r.style.cssText = `width:${z}px;height:${z}px;left:${e.clientX - b.left - z / 2}px;top:${e.clientY - b.top - z / 2}px`
         t.appendChild(r)
@@ -2172,7 +2711,9 @@
       })
       const burst = (x, y) => {
         for (let i = 0; i < 28; i++) {
-          const p = document.createElement('i'), a = Math.random() * 6.283, d = 50 + Math.random() * 130
+          const p = document.createElement('i'),
+            a = Math.random() * 6.283,
+            d = 50 + Math.random() * 130
           p.className = 'cf'
           p.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 40}px;background:${['#ffd34d', '#ff6a1a', '#e11d2e', '#fff'][i % 4]}`
           document.body.appendChild(p)
@@ -2184,7 +2725,9 @@
         if (e.pointerType === 'touch') return
         const c = e.target.closest('.wcw')
         if (!c) return
-        const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height
+        const b = c.getBoundingClientRect(),
+          x = (e.clientX - b.left) / b.width,
+          y = (e.clientY - b.top) / b.height
         c.style.setProperty('--rx', (0.5 - y) * 8 + 'deg')
         c.style.setProperty('--ry', (x - 0.5) * 10 + 'deg')
         c.style.setProperty('--mx', x * 100 + '%')
@@ -2203,17 +2746,43 @@
         burst(e.clientX, e.clientY)
         setTimeout(() => openMember(+c.dataset.n), 450)
       })
-      const io = 'IntersectionObserver' in window
-        ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { rootMargin: '0px 0px -4% 0px' })
-        : null
-      const reveal = () => document.querySelectorAll('#tBody tr:not(.rv),#sBody tr:not(.rv)').forEach(t => { t.classList.add('rv'); io ? io.observe(t) : t.classList.add('in') })
-      ;['#tBody', '#sBody'].forEach(s => new MutationObserver(reveal).observe($(s), { childList: true }))
+      const io =
+        'IntersectionObserver' in window
+          ? new IntersectionObserver(
+              es =>
+                es.forEach(x => {
+                  if (x.isIntersecting) {
+                    x.target.classList.add('in')
+                    io.unobserve(x.target)
+                  }
+                }),
+              { rootMargin: '0px 0px -4% 0px' }
+            )
+          : null
+      const reveal = () =>
+        document
+          .querySelectorAll('#tBody tr:not(.rv),#sBody tr:not(.rv)')
+          .forEach(t => {
+            t.classList.add('rv')
+            io ? io.observe(t) : t.classList.add('in')
+          })
+      ;['#tBody', '#sBody'].forEach(s =>
+        new MutationObserver(reveal).observe($(s), { childList: true })
+      )
       const toTop = $('#toTop')
-      addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 400), { passive: true })
+      addEventListener(
+        'scroll',
+        () => toTop.classList.toggle('show', scrollY > 400),
+        { passive: true }
+      )
       toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' })
       // swipe ซ้าย/ขวาในตัวดูรูป
       let sx = 0
-      $('#lb').addEventListener('touchstart', e => (sx = e.touches[0].clientX), { passive: true })
+      $('#lb').addEventListener(
+        'touchstart',
+        e => (sx = e.touches[0].clientX),
+        { passive: true }
+      )
       $('#lb').addEventListener('touchend', e => {
         const dx = e.changedTouches[0].clientX - sx
         if (Math.abs(dx) > 50) lbShow(gIdx + (dx < 0 ? 1 : -1))
@@ -2232,9 +2801,13 @@
       function openMember(n) {
         const r = D && CTX && D.rows.find(x => x.n === n)
         if (!r) return
-        const k = CTX.rkMap.get(n), w = CTX.winOf(r), ns = CTX.nosOf(r), pr = r.u % CTX.per
+        const k = CTX.rkMap.get(n),
+          w = CTX.winOf(r),
+          ns = CTX.nosOf(r),
+          pr = r.u % CTX.per
         $('.pmc').className = 'pmc' + (w ? ' k' + w : '')
-        $('#pmBody').innerHTML = `<div class="pm-rk">#${k}</div><h3>${esc(nm(n))}</h3>${w ? ttlBadge(w) : ''}
+        $('#pmBody').innerHTML =
+          `<div class="pm-rk">#${k}</div><h3>${esc(nm(n))}</h3>${w ? ttlBadge(w) : ''}
           <div class="pm-g"><div><b>${r.p}</b>แต้ม</div><div><b>${r.c}</b>รอบ</div><div><b>${r.u}</b>นับรวม</div></div>
           <div class="bar big"><i style="width:${(pr / CTX.per) * 100}%"></i></div>
           <div class="hint">อีก ${CTX.per - pr} ครั้งได้แต้มต่อไป</div>
