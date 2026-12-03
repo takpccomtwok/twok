@@ -2648,7 +2648,12 @@
           renderGallery()
         } catch (e) {
           gFiles = []
-          showFolderFrame('โหลดแบบแกลเลอรีไม่ได้ จึงแสดงโฟลเดอร์ Drive แทน')
+          console.error('loadGallery failed', e)
+          showFolderFrame(
+            'โหลดแบบแกลเลอรีไม่ได้ จึงแสดงโฟลเดอร์ Drive แทน [สาเหตุ: ' +
+              (e && e.message ? e.message : e) +
+              ']'
+          )
         }
       }
 
