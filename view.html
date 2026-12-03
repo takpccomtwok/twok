@@ -2258,6 +2258,7 @@
       // ⚠️ Pitfall Warning: โฟลเดอร์ต้องตั้งเป็น "ทุกคนที่มีลิงก์ดูได้" ไม่งั้นคนอื่นจะไม่เห็นรูป
       const DRIVE = {
         folderId: '1YEAMYeBvlp35eSXQYW1t4qqm28QFDYQW',
+        listUrl: '', // 💡 วางลิงก์ Apps Script (JSON รายชื่อรูป) — ไม่ต้องใช้ API key
         apiKey: '', // 💡 Pro-Tip: ใส่ Google API key (เปิด Drive API + จำกัดโดเมน) เพื่อได้แกลเลอรี+ค้นหา+ขยายรูป
       }
       const G = 'https://www.gstatic.com/firebasejs/10.14.1'
@@ -2532,7 +2533,7 @@
         <td class="s-time">${fmt(s.t)}</td><td class="s-lbl">${esc(s.l || '')}</td>
         <td class="s-tag"><span class="tag ${b ? 'b' : 'n'}">${b ? '🔥 x' + mult(s) + ' · คืน' : 'วัน ' + s.p}</span></td>
         <td class="num s-cnt">${s.a.length} คน</td>
-        <td class="s-names"><details class="nl"${sOpen || hit ? ' open' : ''}><summary>ดูรายชื่อ (${s.a.length})</summary><div class="nms">${names || '<span>—</span>'}</div></details>${gByNo.has(s.no) ? `<button class="sth sImg" data-no="${s.no}" aria-label="ดูรูปรอบนี้"><img loading="lazy" src="${thumb(gByNo.get(s.no)[0].id, 240)}" alt="" /><span>🖼 ดูรูปรอบ #${s.no} (${gByNo.get(s.no).length})</span></button>` : !DRIVE.apiKey ? `<a class="btn" href="${folderUrl}" target="_blank" rel="noopener" style="margin-top:6px;display:inline-block">🖼 เปิดโฟลเดอร์รูป</a>` : ''}</td></tr>`
+        <td class="s-names"><details class="nl"${sOpen || hit ? ' open' : ''}><summary>ดูรายชื่อ (${s.a.length})</summary><div class="nms">${names || '<span>—</span>'}</div></details>${gByNo.has(s.no) ? `<button class="sth sImg" data-no="${s.no}" aria-label="ดูรูปรอบนี้"><img loading="lazy" src="${thumb(gByNo.get(s.no)[0].id, 240)}" alt="" /><span>🖼 ดูรูปรอบ #${s.no} (${gByNo.get(s.no).length})</span></button>` : !(DRIVE.apiKey || DRIVE.listUrl) ? `<a class="btn" href="${folderUrl}" target="_blank" rel="noopener" style="margin-top:6px;display:inline-block">🖼 เปิดโฟลเดอร์รูป</a>` : ''}</td></tr>`
               })
               .join('')
           : `<tr><td colspan="6" class="mute" style="padding:30px;text-align:center">${hit ? 'ไม่พบชื่อนี้ในรอบไหนเลย' : 'ยังไม่มีรอบที่บันทึก'}</td></tr>`
@@ -2548,7 +2549,7 @@
         $('#rule').textContent = D.rule ? 'กติกาแต้ม: ' + D.rule : ''
         renderTable()
         renderSessions()
-        if (DRIVE.apiKey) loadGallery() // โหลดรูปล่วงหน้า เพื่อให้ปุ่ม "ดูรูปรอบนี้" โผล่ในแท็บรอบ
+        if (DRIVE.apiKey || DRIVE.listUrl) loadGallery() // โหลดรูปล่วงหน้า เพื่อให้ปุ่ม "ดูรูปรอบนี้" โผล่ในแท็บรอบ
       }
 
       // ===== แกลเลอรีรูป =====
@@ -2591,7 +2592,7 @@
           ? `<div class="ggrid">${gShown
               .map(
                 (f, i) =>
-                  `<button class="gcard" data-i="${i}"><img loading="lazy" src="${thumb(f.id, 400)}" alt="${esc(f.name)}" /><span>${esc(f.name)}</span></button>`
+                  `<button class="gcard" data-i="${i}"><img loading="lazy" src="${thumb(f.id, 400)}" alt="${esc(f.name)}" /><span>${esc(f.name.replace(/\.[a-z0-9]+$/i, ''))}${/\+แต้ม/.test(f.name) ? ' <b style="color:var(--gold)">x2</b>' : ''}</span></button>`
               )
               .join('')}</div>`
           : '<div class="hint" style="padding:30px;text-align:center">ไม่พบรูป</div>'
@@ -2609,9 +2610,17 @@
       async function loadGallery() {
         if (gLoaded) return
         gLoaded = true
-        if (!DRIVE.apiKey) return showFolderFrame()
+        if (!DRIVE.apiKey && !DRIVE.listUrl) return showFolderFrame()
         try {
           let token = ''
+          if (DRIVE.listUrl) {
+            const r = await fetch(DRIVE.listUrl)
+            if (!r.ok) throw new Error(r.status)
+            const j = await r.json()
+            gFiles.push(
+              ...(Array.isArray(j) ? j : j.files || []).filter(f => f && f.id && f.name)
+            )
+          } else
           do {
             const u = new URL('https://www.googleapis.com/drive/v3/files')
             u.search = new URLSearchParams({
@@ -2627,6 +2636,7 @@
             gFiles.push(...(j.files || []))
             token = j.nextPageToken || ''
           } while (token)
+          // (จบการดึงรายชื่อ)
           // 🔧 The "Why": numeric:true ทำให้ 2 มาก่อน 10 (ไม่ใช่ 1,10,2)
           gFiles.sort(galleryCmp)
           buildByNo()
@@ -2649,7 +2659,7 @@
         const f = gShown[gIdx]
         $('#lbImg').src = thumb(f.id, 2000)
         $('#lbImg').alt = f.name
-        $('#lbCap').textContent = `${f.name} (${gIdx + 1}/${gShown.length})`
+        $('#lbCap').textContent = `${/^\s*\d+/.test(f.name) ? 'รอบ #' + parseInt(f.name) + (/\+แต้ม/.test(f.name) ? ' (x2)' : '') + ' · ' : ''}${f.name} (${gIdx + 1}/${gShown.length})`
         $('#lbDrive').href =
           `https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view`
         $('#lb').hidden = false
